@@ -72,21 +72,22 @@ let modoAleatorio = false;
 let duracionElegida = 60;
 
 let mazo = [];
+let tarjetaActual = null;
+let historialRonda = []; // { palabra, categoria, acerto }
 let puntos = 0;
 let tiempoRestante = 60;
 let timerId = null;
 let jugando = false;
+let pausado = false;
 let bloqueado = false;
 
-// Referencia neutral calibrada y suavizado de lectura
-let muestraActual = null; // { beta, gamma }
-let baseNeutra = null;    // { beta, gamma }
-let inclinacionSuave = 0;
-let esperandoNeutro = false;
-let gestoCandidato = null; // "arriba" | "abajo" | null
-let inicioCandidato = 0;
+// Control de toque y swipe
+let touchStartX = 0;
+let touchStartY = 0;
+let touchInicioTiempo = 0;
 
-let elCats, elTiempos, btnAleatorio, elPalabra, elCategoria, elTimer, elPuntos, elPistaSensor, pantallas;
+let elCats, elTiempos, btnAleatorio, elPalabra, elCategoria, elTimer, elPuntos;
+let btnPausa, btnReanudar, btnSalir, overlayPausa, zonaGestos, listaResumen, pantallas;
 
 function irAPantalla(nombre) {
   if (!pantallas) return;
@@ -167,46 +168,10 @@ function armarMazo() {
   return cartas.sort(() => Math.random() - 0.5);
 }
 
-async function solicitarPermisoGiroscopio() {
-  if (
-    typeof DeviceOrientationEvent !== "undefined" &&
-    typeof DeviceOrientationEvent.requestPermission === "function"
-  ) {
-    try {
-      await DeviceOrientationEvent.requestPermission();
-    } catch (_) {}
-  }
-}
-
-function calibrarCentroActual() {
-  if (muestraActual) {
-    baseNeutra = { beta: muestraActual.beta, gamma: muestraActual.gamma };
-  } else {
-    baseNeutra = null;
-  }
-  inclinacionSuave = 0;
-  esperandoNeutro = false;
-  gestoCandidato = null;
-}
-
-function iniciarRonda() {
-  mazo = armarMazo();
-  puntos = 0;
-  tiempoRestante = duracionElegida;
-  jugando = true;
-  bloqueado = false;
-  calibrarCentroActual();
-
-  elPuntos.textContent = `Puntos: ${puntos}`;
-  elTimer.textContent = `${tiempoRestante}s`;
-  elPistaSensor.textContent = "Acomodá el celu en la frente y tocá para recalibrar si hace falta";
-  document.body.className = "";
-
-  irAPantalla("juego");
-  siguientePalabra();
-
+function iniciarTimer() {
   clearInterval(timerId);
   timerId = setInterval(() => {
+    if (!jugando || pausado) return;
     tiempoRestante--;
     elTimer.textContent = `${tiempoRestante}s`;
     if (tiempoRestante <= 0) {
@@ -215,21 +180,66 @@ function iniciarRonda() {
   }, 1000);
 }
 
+function iniciarRonda() {
+  mazo = armarMazo();
+  historialRonda = [];
+  tarjetaActual = null;
+  puntos = 0;
+  tiempoRestante = duracionElegida;
+  jugando = true;
+  pausado = false;
+  bloqueado = false;
+
+  elPuntos.textContent = `Puntos: ${puntos}`;
+  elTimer.textContent = `${tiempoRestante}s`;
+  btnPausa.textContent = "Pausar";
+  overlayPausa.classList.remove("visible");
+  document.body.className = "";
+
+  irAPantalla("juego");
+  siguientePalabra();
+  iniciarTimer();
+}
+
+function alternarPausa() {
+  if (!jugando || bloqueado) return;
+  pausado = !pausado;
+  overlayPausa.classList.toggle("visible", pausado);
+  btnPausa.textContent = pausado ? "Reanudar" : "Pausar";
+}
+
+function salirRonda() {
+  if (!jugando) return;
+  jugando = false;
+  pausado = false;
+  bloqueado = false;
+  clearInterval(timerId);
+  overlayPausa.classList.remove("visible");
+  document.body.className = "";
+  irAPantalla("inicio");
+}
+
 function siguientePalabra() {
   if (mazo.length === 0) {
     mazo = armarMazo();
   }
-  const carta = mazo.pop();
-  elCategoria.textContent = carta.categoria;
-  elPalabra.textContent = carta.palabra;
+  tarjetaActual = mazo.pop();
+  elCategoria.textContent = tarjetaActual.categoria;
+  elPalabra.textContent = tarjetaActual.palabra;
+  elPalabra.style.transform = "";
+  elPalabra.style.opacity = "1";
   document.body.className = "";
 }
 
 function resolverTurno(acerto) {
-  if (!jugando || bloqueado) return;
+  if (!jugando || pausado || bloqueado || !tarjetaActual) return;
   bloqueado = true;
-  esperandoNeutro = true;
-  gestoCandidato = null;
+
+  historialRonda.push({
+    palabra: tarjetaActual.palabra,
+    categoria: tarjetaActual.categoria,
+    acerto
+  });
 
   if (acerto) {
     puntos++;
@@ -243,80 +253,136 @@ function resolverTurno(acerto) {
     elPalabra.textContent = "pasar";
   }
 
+  elPalabra.style.transform = "";
+  elPalabra.style.opacity = "1";
+
   setTimeout(() => {
     bloqueado = false;
-    if (jugando) {
+    if (jugando && !pausado) {
       siguientePalabra();
     }
-  }, 750);
+  }, 650);
 }
 
-/*
-  Calcula cuánto se inclinó el teléfono respecto a la posición neutral calibrada.
-  En modo horizontal, inclinar hacia arriba/abajo modifica principalmente gamma o beta
-  según el giro de pantalla; tomamos el desplazamiento angular más pronunciado y lo suavizamos.
-*/
-window.addEventListener("deviceorientation", (event) => {
-  if (event.beta === null || event.gamma === null) return;
-  muestraActual = { beta: event.beta, gamma: event.gamma };
+function renderizarResumen() {
+  document.getElementById("puntaje-final").textContent = `Puntuación final: ${puntos}`;
+  listaResumen.innerHTML = "";
 
-  if (!jugando || bloqueado) return;
-
-  if (!baseNeutra) {
-    baseNeutra = { beta: event.beta, gamma: event.gamma };
+  if (historialRonda.length === 0) {
+    const vacio = document.createElement("li");
+    vacio.className = "resumen-vacio";
+    vacio.textContent = "No se jugaron palabras en esta ronda.";
+    listaResumen.appendChild(vacio);
     return;
   }
 
-  const diffGamma = event.gamma - baseNeutra.gamma;
-  const diffBeta = event.beta - baseNeutra.beta;
+  historialRonda.forEach((item, idx) => {
+    const li = document.createElement("li");
+    li.className = "item-resumen";
 
-  // Elegimos el eje con mayor variación respecto al centro neutral
-  const rawDelta = Math.abs(diffGamma) >= Math.abs(diffBeta) ? diffGamma : diffBeta;
+    const izq = document.createElement("div");
+    izq.className = "item-resumen-izq";
 
-  // Filtro exponencial suave para evitar lecturas erráticas
-  inclinacionSuave = inclinacionSuave * 0.72 + rawDelta * 0.28;
+    const num = document.createElement("span");
+    num.className = "item-orden";
+    num.textContent = `${idx + 1}.`;
 
-  // Volvió cerca de la posición neutral: liberamos para el próximo gesto
-  if (Math.abs(inclinacionSuave) < 14) {
-    esperandoNeutro = false;
-    gestoCandidato = null;
-    return;
-  }
+    const pal = document.createElement("span");
+    pal.className = "item-palabra";
+    pal.textContent = item.palabra;
 
-  if (esperandoNeutro) return;
+    izq.appendChild(num);
+    izq.appendChild(pal);
 
-  // Umbral moderado (>= 26°) para que no dispare por un roce mínimo
-  let candidato = null;
-  if (inclinacionSuave <= -26) {
-    candidato = "arriba";
-  } else if (inclinacionSuave >= 26) {
-    candidato = "abajo";
-  }
+    const marca = document.createElement("span");
+    marca.className = `icono-estado ${item.acerto ? "bien" : "mal"}`;
+    marca.textContent = item.acerto ? "✓" : "✗";
 
-  if (!candidato) {
-    gestoCandidato = null;
-    return;
-  }
-
-  const ahora = performance.now();
-  if (gestoCandidato !== candidato) {
-    gestoCandidato = candidato;
-    inicioCandidato = ahora;
-    return;
-  }
-
-  // Confirmar solo si mantuvo el movimiento al menos 220ms
-  if (ahora - inicioCandidato >= 220) {
-    resolverTurno(candidato === "arriba");
-  }
-});
+    li.appendChild(izq);
+    li.appendChild(marca);
+    listaResumen.appendChild(li);
+  });
+}
 
 function finalizarRonda() {
   jugando = false;
+  pausado = false;
+  bloqueado = false;
   clearInterval(timerId);
+  overlayPausa.classList.remove("visible");
   document.body.className = "";
-  document.getElementById("puntaje-final").textContent = `Hiciste ${puntos} puntos`;
+  renderizarResumen();
   irAPantalla("fin");
+}
+
+function configurarGestos() {
+  zonaGestos.addEventListener("touchstart", (e) => {
+    if (!jugando || pausado || bloqueado) return;
+    if (e.target.closest("button")) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    touchInicioTiempo = performance.now();
+  }, { passive: true });
+
+  zonaGestos.addEventListener("touchmove", (e) => {
+    if (!jugando || pausado || bloqueado) return;
+    if (e.target.closest("button")) return;
+    const t = e.touches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+
+    // Pequeña vista previa mientras deslizás
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+      elPalabra.style.transform = `translate(${dx * 0.25}px, ${dy * 0.25}px)`;
+      elPalabra.style.opacity = "0.85";
+    }
+  }, { passive: true });
+
+  zonaGestos.addEventListener("touchend", (e) => {
+    if (!jugando || pausado || bloqueado) return;
+    if (e.target.closest("button")) return;
+
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+    const umbralSwipe = 45;
+
+    elPalabra.style.transform = "";
+    elPalabra.style.opacity = "1";
+
+    // Si deslizó lo suficiente en algún eje, priorizamos ese swipe
+    if (absY >= umbralSwipe && absY > absX) {
+      if (dy < 0) {
+        resolverTurno(true);  // Swipe arriba = bien
+      } else {
+        resolverTurno(false); // Swipe abajo = mal
+      }
+      return;
+    }
+
+    if (absX >= umbralSwipe && absX >= absY) {
+      if (dx < 0) {
+        resolverTurno(true);  // Swipe izquierda = bien
+      } else {
+        resolverTurno(false); // Swipe derecha = mal
+      }
+      return;
+    }
+
+    // Si fue un toque corto sin deslizar: izquierda = bien, derecha = mal
+    const duracionToque = performance.now() - touchInicioTiempo;
+    if (duracionToque < 400 && absX < 25 && absY < 25) {
+      const ancho = zonaGestos.clientWidth || window.innerWidth;
+      if (t.clientX < ancho / 2) {
+        resolverTurno(true);  // Toque izquierda = bien
+      } else {
+        resolverTurno(false); // Toque derecha = mal
+      }
+    }
+  });
 }
 
 function inicializarApp() {
@@ -327,7 +393,12 @@ function inicializarApp() {
   elCategoria = document.getElementById("categoria-activa");
   elTimer = document.getElementById("timer");
   elPuntos = document.getElementById("puntos");
-  elPistaSensor = document.getElementById("pista-sensor");
+  btnPausa = document.getElementById("btn-pausa");
+  btnReanudar = document.getElementById("btn-reanudar");
+  btnSalir = document.getElementById("btn-salir");
+  overlayPausa = document.getElementById("overlay-pausa");
+  zonaGestos = document.getElementById("zona-gestos");
+  listaResumen = document.getElementById("lista-resumen");
 
   pantallas = {
     inicio: document.getElementById("pantalla-inicio"),
@@ -335,45 +406,22 @@ function inicializarApp() {
     fin: document.getElementById("pantalla-fin")
   };
 
-  // Tocar el cartel de pista durante la ronda recalibra el centro por si acomodaste el celu
-  elPistaSensor.addEventListener("click", () => {
-    if (jugando) {
-      calibrarCentroActual();
-      elPistaSensor.textContent = "¡Posición recalibrada!";
-      setTimeout(() => {
-        if (jugando) {
-          elPistaSensor.textContent = "Inclinar arriba/abajo o usar botones";
-        }
-      }, 900);
-    }
-  });
-
   btnAleatorio.addEventListener("click", () => {
     modoAleatorio = !modoAleatorio;
     btnAleatorio.classList.toggle("activo", modoAleatorio);
     renderizarMenu();
   });
 
-  document.getElementById("btn-iniciar").addEventListener("click", async () => {
-    await solicitarPermisoGiroscopio();
-    iniciarRonda();
-  });
-
+  document.getElementById("btn-iniciar").addEventListener("click", iniciarRonda);
   document.getElementById("btn-reiniciar").addEventListener("click", () => {
-    jugando = false;
-    clearInterval(timerId);
-    document.body.className = "";
     irAPantalla("inicio");
   });
 
-  document.getElementById("btn-acierto-manual").addEventListener("click", () => {
-    resolverTurno(true);
-  });
+  btnPausa.addEventListener("click", alternarPausa);
+  btnReanudar.addEventListener("click", alternarPausa);
+  btnSalir.addEventListener("click", salirRonda);
 
-  document.getElementById("btn-pasar-manual").addEventListener("click", () => {
-    resolverTurno(false);
-  });
-
+  configurarGestos();
   renderizarMenu();
 
   if ("serviceWorker" in navigator) {
