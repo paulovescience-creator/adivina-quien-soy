@@ -14,7 +14,7 @@
   <section id="pantalla-inicio" class="pantalla activa">
     <div class="inicio-top">
       <h1>¿QUIÉN SOY?</h1>
-      <p class="subtitulo">Poné el celu en la frente en horizontal · Arriba: correcto · Abajo: pasar</p>
+      <p class="subtitulo">Izquierda / Swipe arriba: bien · Derecha / Swipe abajo: mal</p>
     </div>
 
     <div class="inicio-grid">
@@ -42,26 +42,43 @@
   <!-- Pantalla de juego -->
   <section id="pantalla-juego" class="pantalla juego">
     <div class="hud-top">
-      <span id="categoria-activa" class="pill-cat"></span>
+      <div class="hud-izquierda">
+        <button type="button" id="btn-salir" class="btn-control">Salir</button>
+        <button type="button" id="btn-pausa" class="btn-control">Pausar</button>
+        <span id="categoria-activa" class="pill-cat"></span>
+      </div>
       <div id="timer" class="pill-timer">60s</div>
     </div>
 
-    <div class="zona-central">
+    <div id="zona-gestos" class="zona-central">
       <div id="palabra-actual" class="palabra-gigante">PREPARATE...</div>
-      <p id="pista-sensor" class="pista-chica"></p>
+      <p id="pista-gestos" class="pista-chica">← Bien · Mal → · Deslizá arriba / abajo</p>
+
+      <div id="overlay-pausa" class="overlay-pausa">
+        <p class="texto-pausa">JUEGO EN PAUSA</p>
+        <button type="button" id="btn-reanudar" class="btn-jugar">REANUDAR</button>
+      </div>
     </div>
 
     <div class="hud-bottom">
-      <button type="button" id="btn-pasar-manual" class="btn-accion pasar">↓ Pasar</button>
       <div id="puntos" class="pill-puntos">Puntos: 0</div>
-      <button type="button" id="btn-acierto-manual" class="btn-accion correcto">↑ Correcto</button>
     </div>
   </section>
 
   <!-- Pantalla final -->
   <section id="pantalla-fin" class="pantalla fin">
-    <h2>¡TIEMPO!</h2>
-    <p id="puntaje-final" class="resultado-puntos">Hiciste 0 puntos</p>
+    <div class="fin-cabecera">
+      <h2>¡RONDA TERMINADA!</h2>
+      <p id="puntaje-final" class="resultado-puntos">Puntuación final: 0</p>
+    </div>
+
+    <div class="tarjeta resumen-tarjeta">
+      <div class="tarjeta-header">
+        <span>Palabras de la ronda (en orden)</span>
+      </div>
+      <ul id="lista-resumen" class="lista-resumen"></ul>
+    </div>
+
     <button type="button" id="btn-reiniciar" class="btn-jugar">VOLVER AL MENÚ</button>
   </section>
 
