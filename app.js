@@ -65,26 +65,34 @@ const BANCO_CATEGORIAS = {
   ]
 };
 
-const TIEMPOS_DISPONIBLES = [30, 45, 60, 75, 90, 105, 120];
+const TIEMPOS = [30, 45, 60, 75, 90, 105, 120];
 
-let categoriasSeleccionadas = new Set(["Películas"]);
+let categoriasElegidas = new Set(["Películas"]);
 let modoAleatorio = false;
 let duracionElegida = 60;
 
-let mazoRonda = [];
+let mazo = [];
 let puntos = 0;
 let tiempoRestante = 60;
-let intervaloTimer = null;
-let juegoActivo = false;
-let bloqueadoPorMovimiento = false;
+let timerId = null;
+let jugando = false;
+let bloqueado = false;
+let avisoCerradoManualmente = false;
+
+// Control anti-sensibilidad excesiva
+let gestoPendiente = null; // "arriba" | "abajo" | null
+let tiempoInicioGesto = 0;
+let esperandoNeutro = false;
 
 const elCats = document.getElementById("contenedor-categorias");
 const elTiempos = document.getElementById("contenedor-tiempos");
 const btnAleatorio = document.getElementById("btn-aleatorio");
 const elPalabra = document.getElementById("palabra-actual");
-const elCategoriaActiva = document.getElementById("categoria-activa");
+const elCategoria = document.getElementById("categoria-activa");
 const elTimer = document.getElementById("timer");
 const elPuntos = document.getElementById("puntos");
+const elPistaSensor = document.getElementById("pista-sensor");
+const avisoRotar = document.getElementById("aviso-rotar");
 
 const pantallas = {
   inicio: document.getElementById("pantalla-inicio"),
@@ -92,54 +100,78 @@ const pantallas = {
   fin: document.getElementById("pantalla-fin")
 };
 
-function mostrarPantalla(nombre) {
+function irAPantalla(nombre) {
   Object.values(pantallas).forEach(p => p.classList.remove("activa"));
   pantallas[nombre].classList.add("activa");
 }
 
-function renderizarConfiguracion() {
+function verificarOrientacion() {
+  if (avisoCerradoManualmente) return;
+  const esHorizontal = window.innerWidth > window.innerHeight;
+  avisoRotar.classList.toggle("visible", !esHorizontal);
+}
+
+document.getElementById("btn-cerrar-aviso").addEventListener("click", () => {
+  avisoCerradoManualmente = true;
+  avisoRotar.classList.remove("visible");
+});
+
+window.addEventListener("resize", verificarOrientacion);
+window.addEventListener("orientationchange", verificarOrientacion);
+
+async function intentarBloquearHorizontal() {
+  try {
+    if (screen.orientation && typeof screen.orientation.lock === "function") {
+      await screen.orientation.lock("landscape");
+    }
+  } catch (_) {
+    // Muchos navegadores bloquean el lock si no está en fullscreen; es normal.
+  }
+}
+
+function renderizarMenu() {
   elCats.innerHTML = "";
-  Object.keys(BANCO_CATEGORIAS).forEach(nombreCat => {
+  Object.keys(BANCO_CATEGORIAS).forEach(cat => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "chip-cat";
-    btn.textContent = nombreCat;
+    btn.className = "chip";
+    btn.textContent = cat;
 
-    if (!modoAleatorio && categoriasSeleccionadas.has(nombreCat)) {
-      btn.classList.add("seleccionada");
+    if (!modoAleatorio && categoriasElegidas.has(cat)) {
+      btn.classList.add("activa");
     }
 
     btn.addEventListener("click", () => {
       modoAleatorio = false;
       btnAleatorio.classList.remove("activo");
 
-      if (categoriasSeleccionadas.has(nombreCat)) {
-        if (categoriasSeleccionadas.size > 1) {
-          categoriasSeleccionadas.delete(nombreCat);
+      if (categoriasElegidas.has(cat)) {
+        if (categoriasElegidas.size > 1) {
+          categoriasElegidas.delete(cat);
         }
       } else {
-        categoriasSeleccionadas.add(nombreCat);
+        categoriasElegidas.add(cat);
       }
-      renderizarConfiguracion();
+      renderizarMenu();
     });
 
     elCats.appendChild(btn);
   });
 
   elTiempos.innerHTML = "";
-  TIEMPOS_DISPONIBLES.forEach(seg => {
+  TIEMPOS.forEach(seg => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-tiempo";
     btn.textContent = `${seg}s`;
 
     if (duracionElegida === seg) {
-      btn.classList.add("seleccionado");
+      btn.classList.add("activo");
     }
 
     btn.addEventListener("click", () => {
       duracionElegida = seg;
-      renderizarConfiguracion();
+      renderizarMenu();
     });
 
     elTiempos.appendChild(btn);
@@ -149,141 +181,185 @@ function renderizarConfiguracion() {
 btnAleatorio.addEventListener("click", () => {
   modoAleatorio = !modoAleatorio;
   btnAleatorio.classList.toggle("activo", modoAleatorio);
-  renderizarConfiguracion();
+  renderizarMenu();
 });
 
-function construirMazo() {
-  const todasLasCats = Object.keys(BANCO_CATEGORIAS);
-  let catsActivas;
+function armarMazo() {
+  const todas = Object.keys(BANCO_CATEGORIAS);
+  let seleccion;
 
   if (modoAleatorio) {
-    // Mezcla todas las categorías y toma entre 3 y 6 al azar para la ronda
-    const mezcladas = [...todasLasCats].sort(() => Math.random() - 0.5);
-    const cantidad = Math.floor(Math.random() * 4) + 3;
-    catsActivas = mezcladas.slice(0, cantidad);
+    const barajadas = [...todas].sort(() => Math.random() - 0.5);
+    const cant = Math.floor(Math.random() * 4) + 3;
+    seleccion = barajadas.slice(0, cant);
   } else {
-    catsActivas = Array.from(categoriasSeleccionadas);
+    seleccion = Array.from(categoriasElegidas);
   }
 
-  const tarjetas = [];
-  catsActivas.forEach(cat => {
+  const cartas = [];
+  seleccion.forEach(cat => {
     BANCO_CATEGORIAS[cat].forEach(palabra => {
-      tarjetas.push({ categoria: cat, palabra });
+      cartas.push({ categoria: cat, palabra });
     });
   });
 
-  return tarjetas.sort(() => Math.random() - 0.5);
+  return cartas.sort(() => Math.random() - 0.5);
 }
 
-async function pedirPermisoSensoresSiHaceFalta() {
+async function solicitarPermisoGiroscopio() {
   if (
     typeof DeviceOrientationEvent !== "undefined" &&
     typeof DeviceOrientationEvent.requestPermission === "function"
   ) {
     try {
-      const permiso = await DeviceOrientationEvent.requestPermission();
-      if (permiso !== "granted") {
-        alert("Activá el permiso de movimiento para detectar cuando inclinás el teléfono.");
-      }
-    } catch (err) {
-      console.error(err);
-    }
+      await DeviceOrientationEvent.requestPermission();
+    } catch (_) {}
   }
 }
 
 document.getElementById("btn-iniciar").addEventListener("click", async () => {
-  await pedirPermisoSensoresSiHaceFalta();
+  await intentarBloquearHorizontal();
+  await solicitarPermisoGiroscopio();
   iniciarRonda();
 });
 
 document.getElementById("btn-reiniciar").addEventListener("click", () => {
-  juegoActivo = false;
-  clearInterval(intervaloTimer);
+  jugando = false;
+  clearInterval(timerId);
   document.body.className = "";
-  mostrarPantalla("inicio");
+  irAPantalla("inicio");
+});
+
+document.getElementById("btn-acierto-manual").addEventListener("click", () => {
+  resolverTurno(true);
+});
+
+document.getElementById("btn-pasar-manual").addEventListener("click", () => {
+  resolverTurno(false);
 });
 
 function iniciarRonda() {
-  mazoRonda = construirMazo();
+  mazo = armarMazo();
   puntos = 0;
   tiempoRestante = duracionElegida;
-  juegoActivo = true;
-  bloqueadoPorMovimiento = false;
+  jugando = true;
+  bloqueado = false;
+  esperandoNeutro = false;
+  gestoPendiente = null;
 
   elPuntos.textContent = `Puntos: ${puntos}`;
   elTimer.textContent = `${tiempoRestante}s`;
+  elPistaSensor.textContent = "Inclinar suave arriba/abajo o usar botones";
   document.body.className = "";
 
-  mostrarPantalla("juego");
-  mostrarSiguienteTarjeta();
+  irAPantalla("juego");
+  siguientePalabra();
 
-  clearInterval(intervaloTimer);
-  intervaloTimer = setInterval(() => {
+  clearInterval(timerId);
+  timerId = setInterval(() => {
     tiempoRestante--;
     elTimer.textContent = `${tiempoRestante}s`;
     if (tiempoRestante <= 0) {
-      terminarRonda();
+      finalizarRonda();
     }
   }, 1000);
 }
 
-function mostrarSiguienteTarjeta() {
-  if (mazoRonda.length === 0) {
-    mazoRonda = construirMazo();
+function siguientePalabra() {
+  if (mazo.length === 0) {
+    mazo = armarMazo();
   }
-  const actual = mazoRonda.pop();
-  elCategoriaActiva.textContent = actual.categoria;
-  elPalabra.textContent = actual.palabra;
+  const carta = mazo.pop();
+  elCategoria.textContent = carta.categoria;
+  elPalabra.textContent = carta.palabra;
   document.body.className = "";
 }
 
-function registrarRespuesta(acerto) {
-  if (!juegoActivo || bloqueadoPorMovimiento) return;
-  bloqueadoPorMovimiento = true;
+function resolverTurno(acerto) {
+  if (!jugando || bloqueado) return;
+  bloqueado = true;
+  esperandoNeutro = true;
+  gestoPendiente = null;
 
   if (acerto) {
     puntos++;
     elPuntos.textContent = `Puntos: ${puntos}`;
-    document.body.className = "acierto";
-    elCategoriaActiva.textContent = "";
+    document.body.className = "estado-correcto";
+    elCategoria.textContent = "";
     elPalabra.textContent = "correcto";
   } else {
-    document.body.className = "paso";
-    elCategoriaActiva.textContent = "";
+    document.body.className = "estado-pasar";
+    elCategoria.textContent = "";
     elPalabra.textContent = "pasar";
   }
 
-  // Espera 700ms (< 1 segundo) antes de mostrar la siguiente palabra
+  // Menos de 1 segundo para pasar a la siguiente palabra
   setTimeout(() => {
-    bloqueadoPorMovimiento = false;
-    if (juegoActivo) {
-      mostrarSiguienteTarjeta();
+    bloqueado = false;
+    if (jugando) {
+      siguientePalabra();
     }
-  }, 700);
+  }, 750);
 }
 
-// Sensibilidad leve en orientación horizontal (eje gamma)
+/*
+  Detección con filtro anti-falsos disparos:
+  En orientación horizontal en la frente, gamma suele estar cerca de ±90° cuando está derecho,
+  y al inclinar hacia arriba o abajo baja hacia ~0°.
+  Pedimos que el ángulo supere un umbral claro y se mantenga al menos 180ms.
+*/
 window.addEventListener("deviceorientation", (event) => {
-  if (!juegoActivo || bloqueadoPorMovimiento || event.gamma === null) return;
+  if (!jugando || bloqueado || event.gamma === null) return;
 
-  // En horizontal en la frente, gamma suele rondar ±90° y baja hacia 0° al inclinar
-  if (event.gamma > -55 && event.gamma < -20) {
-    registrarRespuesta(true);
-  } else if (event.gamma > 20 && event.gamma < 55) {
-    registrarRespuesta(false);
+  const gamma = event.gamma;
+  const absGamma = Math.abs(gamma);
+
+  // Zona neutra: teléfono bastante derecho en la frente
+  if (absGamma > 62) {
+    esperandoNeutro = false;
+    gestoPendiente = null;
+    return;
+  }
+
+  if (esperandoNeutro) return;
+
+  // Umbral moderado: entre 28° y 55° (evita disparos por un mínimo temblor)
+  let direccionActual = null;
+  if (gamma < -28 && gamma > -60) {
+    direccionActual = "arriba";
+  } else if (gamma > 28 && gamma < 60) {
+    direccionActual = "abajo";
+  }
+
+  if (!direccionActual) {
+    gestoPendiente = null;
+    return;
+  }
+
+  const ahora = performance.now();
+  if (gestoPendiente !== direccionActual) {
+    gestoPendiente = direccionActual;
+    tiempoInicioGesto = ahora;
+    return;
+  }
+
+  // Confirmar solo si sostuvo la inclinación al menos 180ms
+  if (ahora - tiempoInicioGesto >= 180) {
+    resolverTurno(direccionActual === "arriba");
   }
 });
 
-function terminarRonda() {
-  juegoActivo = false;
-  clearInterval(intervaloTimer);
+function finalizarRonda() {
+  jugando = false;
+  clearInterval(timerId);
   document.body.className = "";
   document.getElementById("puntaje-final").textContent = `Hiciste ${puntos} puntos`;
-  mostrarPantalla("fin");
+  irAPantalla("fin");
 }
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
-renderizarConfiguracion();
+renderizarMenu();
+verificarOrientacion();
