@@ -4,19 +4,20 @@
   padding: 0;
   font-family: system-ui, -apple-system, sans-serif;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: #1e1e2e;
-  color: #ffffff;
-  height: 100vh;
+  color: #cdd6f4;
+  min-height: 100vh;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.18s ease;
 }
 
 .pantalla {
@@ -25,8 +26,9 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 100%;
-  padding: 20px;
+  min-height: 100vh;
+  padding: 16px 24px;
+  gap: 14px;
 }
 
 .pantalla.activa {
@@ -34,56 +36,158 @@ body {
 }
 
 h1 {
-  font-size: 3rem;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  color: #ffffff;
 }
 
-p {
-  font-size: 1.2rem;
-  margin-bottom: 25px;
+.subtitulo {
+  font-size: 0.95rem;
+  color: #a6adc8;
+}
+
+.seccion-config {
+  width: 100%;
+  max-width: 760px;
+  background-color: #242438;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
+.encabezado-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.btn-chip-accion {
+  background-color: #313244;
+  color: #f9e2af;
+  border: 1px solid #f9e2af;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-chip-accion.activo {
+  background-color: #f9e2af;
+  color: #11111b;
+}
+
+.grid-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  justify-content: center;
+}
+
+.chip-cat {
+  background-color: #313244;
   color: #cdd6f4;
+  border: none;
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.chip-cat.seleccionada {
+  background-color: #89b4fa;
+  color: #11111b;
+}
+
+.fila-tiempos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-tiempo {
+  background-color: #313244;
+  color: #cdd6f4;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-tiempo.seleccionado {
+  background-color: #a6e3a1;
+  color: #11111b;
 }
 
 .btn-principal {
   background-color: #89b4fa;
   color: #11111b;
   border: none;
-  padding: 18px 36px;
-  font-size: 1.5rem;
-  font-weight: bold;
+  padding: 14px 32px;
+  font-size: 1.25rem;
+  font-weight: 800;
   border-radius: 16px;
   cursor: pointer;
+  margin-top: 4px;
 }
 
 .btn-principal:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
+/* Pantalla de juego */
 #timer {
-  position: absolute;
-  top: 20px;
-  font-size: 2rem;
-  font-weight: bold;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 8px 20px;
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  padding: 8px 16px;
   border-radius: 12px;
 }
 
+#categoria-activa {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.85;
+  color: #ffffff;
+}
+
 #palabra-actual {
-  font-size: 4.5rem;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  padding: 0 20px;
+  color: #ffffff;
+  padding: 0 24px;
+  line-height: 1.15;
 }
 
 #puntos {
-  position: absolute;
-  bottom: 20px;
-  font-size: 1.5rem;
-  opacity: 0.8;
+  position: fixed;
+  bottom: 18px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0.9;
 }
 
-/* Estados visuales al inclinar */
-body.acierto { background-color: #2ecc71; }
-body.paso { background-color: #e74c3c; }
+/* Feedback visual al inclinar */
+body.acierto {
+  background-color: #2ecc71;
+}
+
+body.paso {
+  background-color: #e74c3c;
+}
