@@ -77,59 +77,22 @@ let tiempoRestante = 60;
 let timerId = null;
 let jugando = false;
 let bloqueado = false;
-let avisoCerradoManualmente = false;
 
-// Control anti-sensibilidad excesiva
-let gestoPendiente = null; // "arriba" | "abajo" | null
+let gestoPendiente = null;
 let tiempoInicioGesto = 0;
 let esperandoNeutro = false;
 
-const elCats = document.getElementById("contenedor-categorias");
-const elTiempos = document.getElementById("contenedor-tiempos");
-const btnAleatorio = document.getElementById("btn-aleatorio");
-const elPalabra = document.getElementById("palabra-actual");
-const elCategoria = document.getElementById("categoria-activa");
-const elTimer = document.getElementById("timer");
-const elPuntos = document.getElementById("puntos");
-const elPistaSensor = document.getElementById("pista-sensor");
-const avisoRotar = document.getElementById("aviso-rotar");
-
-const pantallas = {
-  inicio: document.getElementById("pantalla-inicio"),
-  juego: document.getElementById("pantalla-juego"),
-  fin: document.getElementById("pantalla-fin")
-};
+let elCats, elTiempos, btnAleatorio, elPalabra, elCategoria, elTimer, elPuntos, elPistaSensor, pantallas;
 
 function irAPantalla(nombre) {
+  if (!pantallas) return;
   Object.values(pantallas).forEach(p => p.classList.remove("activa"));
   pantallas[nombre].classList.add("activa");
 }
 
-function verificarOrientacion() {
-  if (avisoCerradoManualmente) return;
-  const esHorizontal = window.innerWidth > window.innerHeight;
-  avisoRotar.classList.toggle("visible", !esHorizontal);
-}
-
-document.getElementById("btn-cerrar-aviso").addEventListener("click", () => {
-  avisoCerradoManualmente = true;
-  avisoRotar.classList.remove("visible");
-});
-
-window.addEventListener("resize", verificarOrientacion);
-window.addEventListener("orientationchange", verificarOrientacion);
-
-async function intentarBloquearHorizontal() {
-  try {
-    if (screen.orientation && typeof screen.orientation.lock === "function") {
-      await screen.orientation.lock("landscape");
-    }
-  } catch (_) {
-    // Muchos navegadores bloquean el lock si no está en fullscreen; es normal.
-  }
-}
-
 function renderizarMenu() {
+  if (!elCats || !elTiempos) return;
+
   elCats.innerHTML = "";
   Object.keys(BANCO_CATEGORIAS).forEach(cat => {
     const btn = document.createElement("button");
@@ -178,12 +141,6 @@ function renderizarMenu() {
   });
 }
 
-btnAleatorio.addEventListener("click", () => {
-  modoAleatorio = !modoAleatorio;
-  btnAleatorio.classList.toggle("activo", modoAleatorio);
-  renderizarMenu();
-});
-
 function armarMazo() {
   const todas = Object.keys(BANCO_CATEGORIAS);
   let seleccion;
@@ -216,27 +173,6 @@ async function solicitarPermisoGiroscopio() {
     } catch (_) {}
   }
 }
-
-document.getElementById("btn-iniciar").addEventListener("click", async () => {
-  await intentarBloquearHorizontal();
-  await solicitarPermisoGiroscopio();
-  iniciarRonda();
-});
-
-document.getElementById("btn-reiniciar").addEventListener("click", () => {
-  jugando = false;
-  clearInterval(timerId);
-  document.body.className = "";
-  irAPantalla("inicio");
-});
-
-document.getElementById("btn-acierto-manual").addEventListener("click", () => {
-  resolverTurno(true);
-});
-
-document.getElementById("btn-pasar-manual").addEventListener("click", () => {
-  resolverTurno(false);
-});
 
 function iniciarRonda() {
   mazo = armarMazo();
@@ -293,7 +229,6 @@ function resolverTurno(acerto) {
     elPalabra.textContent = "pasar";
   }
 
-  // Menos de 1 segundo para pasar a la siguiente palabra
   setTimeout(() => {
     bloqueado = false;
     if (jugando) {
@@ -302,19 +237,12 @@ function resolverTurno(acerto) {
   }, 750);
 }
 
-/*
-  Detección con filtro anti-falsos disparos:
-  En orientación horizontal en la frente, gamma suele estar cerca de ±90° cuando está derecho,
-  y al inclinar hacia arriba o abajo baja hacia ~0°.
-  Pedimos que el ángulo supere un umbral claro y se mantenga al menos 180ms.
-*/
 window.addEventListener("deviceorientation", (event) => {
   if (!jugando || bloqueado || event.gamma === null) return;
 
   const gamma = event.gamma;
   const absGamma = Math.abs(gamma);
 
-  // Zona neutra: teléfono bastante derecho en la frente
   if (absGamma > 62) {
     esperandoNeutro = false;
     gestoPendiente = null;
@@ -323,7 +251,6 @@ window.addEventListener("deviceorientation", (event) => {
 
   if (esperandoNeutro) return;
 
-  // Umbral moderado: entre 28° y 55° (evita disparos por un mínimo temblor)
   let direccionActual = null;
   if (gamma < -28 && gamma > -60) {
     direccionActual = "arriba";
@@ -343,7 +270,6 @@ window.addEventListener("deviceorientation", (event) => {
     return;
   }
 
-  // Confirmar solo si sostuvo la inclinación al menos 180ms
   if (ahora - tiempoInicioGesto >= 180) {
     resolverTurno(direccionActual === "arriba");
   }
@@ -357,9 +283,57 @@ function finalizarRonda() {
   irAPantalla("fin");
 }
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+function inicializarApp() {
+  elCats = document.getElementById("contenedor-categorias");
+  elTiempos = document.getElementById("contenedor-tiempos");
+  btnAleatorio = document.getElementById("btn-aleatorio");
+  elPalabra = document.getElementById("palabra-actual");
+  elCategoria = document.getElementById("categoria-activa");
+  elTimer = document.getElementById("timer");
+  elPuntos = document.getElementById("puntos");
+  elPistaSensor = document.getElementById("pista-sensor");
+
+  pantallas = {
+    inicio: document.getElementById("pantalla-inicio"),
+    juego: document.getElementById("pantalla-juego"),
+    fin: document.getElementById("pantalla-fin")
+  };
+
+  btnAleatorio.addEventListener("click", () => {
+    modoAleatorio = !modoAleatorio;
+    btnAleatorio.classList.toggle("activo", modoAleatorio);
+    renderizarMenu();
+  });
+
+  document.getElementById("btn-iniciar").addEventListener("click", async () => {
+    await solicitarPermisoGiroscopio();
+    iniciarRonda();
+  });
+
+  document.getElementById("btn-reiniciar").addEventListener("click", () => {
+    jugando = false;
+    clearInterval(timerId);
+    document.body.className = "";
+    irAPantalla("inicio");
+  });
+
+  document.getElementById("btn-acierto-manual").addEventListener("click", () => {
+    resolverTurno(true);
+  });
+
+  document.getElementById("btn-pasar-manual").addEventListener("click", () => {
+    resolverTurno(false);
+  });
+
+  renderizarMenu();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 }
 
-renderizarMenu();
-verificarOrientacion();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", inicializarApp);
+} else {
+  inicializarApp();
+}
