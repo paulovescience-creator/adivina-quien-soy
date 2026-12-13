@@ -1,67 +1,115 @@
 const BANCO_CATEGORIAS = {
   "Películas": [
     "El Sexto Sentido", "Armageddon", "Titanic", "Matrix",
-    "Toy Story", "Jurassic Park", "El Rey León", "Forrest Gump"
+    "Toy Story", "Jurassic Park", "El Rey León", "Forrest Gump",
+    "Harry Potter", "Star Wars", "Volver al Futuro", "Shrek",
+    "El Padrino", "Avatar", "Intensamente", "El Señor de los Anillos",
+    "Coco", "Relatos Salvajes", "El Secreto de sus Ojos", "Nueve Reinas",
+    "Mi Pobre Angelito", "Piratas del Caribe", "Frozen", "Buscando a Nemo"
   ],
   "Series": [
     "Stranger Things", "Breaking Bad", "Los Simpsons", "Friends",
-    "Game of Thrones", "The Office", "Dark", "El Juego del Calamar"
+    "Game of Thrones", "The Office", "Dark", "El Juego del Calamar",
+    "La Casa de Papel", "Black Mirror", "Rick y Morty", "El Eternauta",
+    "Los Simuladores", "Casados con Hijos", "Merlina", "Peaky Blinders",
+    "The Last of Us", "Grey's Anatomy", "How I Met Your Mother", "Vikings",
+    "Modern Family", "El Chavo del 8", "Okupas", "Bridgerton"
   ],
   "Actores y actrices": [
     "Ricardo Darín", "Haley Joel Osment", "Natalie Portman", "Tom Hanks",
-    "Margot Robbie", "Leonardo DiCaprio", "Meryl Streep", "Pedro Pascal"
+    "Margot Robbie", "Leonardo DiCaprio", "Meryl Streep", "Pedro Pascal",
+    "Guillermo Francella", "Brad Pitt", "Johnny Depp", "Zendaya",
+    "Will Smith", "Robert Downey Jr.", "Scarlett Johansson", "Jim Carrey",
+    "Adam Sandler", "Emma Stone", "Keanu Reeves", "Anne Hathaway",
+    "Denzel Washington", "Joaquin Phoenix", "Jennifer Aniston", "Natalia Oreiro"
   ],
-  "Música": [
+  "Música e instrumentos": [
     "Charly García", "Queen", "Gustavo Cerati", "The Beatles",
-    "Daft Punk", "Spinetta", "Coldplay", "Fito Páez"
-  ],
-  "Instrumentos": [
-    "Guitarra eléctrica", "Batería", "Piano", "Violín",
-    "Saxofón", "Bajo", "Flauta traversa", "Acordeón"
+    "Daft Punk", "Spinetta", "Coldplay", "Fito Páez",
+    "Soda Stereo", "Taylor Swift", "Freddie Mercury", "Michael Jackson",
+    "Bizarrap", "Shakira", "Bad Bunny", "Guitarra eléctrica",
+    "Batería", "Piano", "Violín", "Saxofón",
+    "Bajo", "Flauta traversa", "Acordeón", "Trompeta"
   ],
   "Videojuegos": [
     "Minecraft", "FIFA", "GTA", "Mario Kart",
-    "Zelda", "Tetris", "Among Us", "Portal"
+    "Zelda", "Tetris", "Among Us", "Portal",
+    "Fortnite", "League of Legends", "Counter-Strike", "Pac-Man",
+    "The Sims", "God of War", "Roblox", "Clash Royale",
+    "Pokémon", "Mortal Kombat", "Street Fighter", "Sonic",
+    "Crash Bandicoot", "Call of Duty", "Red Dead Redemption", "Candy Crush"
   ],
   "Marcas": [
     "Nike", "Coca-Cola", "Apple", "Samsung",
-    "LEGO", "Adidas", "Sony", "Guaymallén"
+    "LEGO", "Adidas", "Sony", "Guaymallén",
+    "McDonald's", "Netflix", "Spotify", "Google",
+    "PlayStation", "Nintendo", "Mercado Libre", "Quilmes",
+    "Havanna", "Ferrari", "IKEA", "Zara",
+    "Starbucks", "Pepsi", "Toyota", "Disney"
   ],
   "Animales": [
-    "Pingüino", "Tiranosaurio Rex", "Delfín", "Camaleón",
-    "Canguro", "Lechuza", "Pulpo", "Carpincho"
+    "Pingüino", "Delfín", "Camaleón",
+    "Canguro", "Lechuza", "Pulpo", "Carpincho",
+    "Jirafa", "Elefante", "Ornitorrinco", "Flamenco",
+    "Koala", "Tiburón", "Murciélago", "Cocodrilo",
+    "Pavo real", "Oso polar", "Erizo", "Hornero",
+    "Yaguareté", "Cóndor", "Panda", "Camello"
   ],
-  "Deportes": [
+  "Deportes y deportistas": [
     "Fútbol", "Natación", "Básquet", "Tenis",
-    "Vóley", "Atletismo", "Ciclismo", "Escalada"
-  ],
-  "Deportistas": [
+    "Vóley", "Atletismo", "Ciclismo", "Escalada",
+    "Rugby", "Boxeo", "Hockey", "Automovilismo",
     "Lionel Messi", "Manu Ginóbili", "Emiliano Martínez", "Serena Williams",
-    "Michael Phelps", "Usain Bolt", "Luciana Aymar", "Ayrton Senna"
+    "Michael Phelps", "Usain Bolt", "Luciana Aymar", "Ayrton Senna",
+    "Diego Maradona", "Roger Federer", "Rafael Nadal", "Franco Colapinto"
   ],
   "Países": [
     "Argentina", "Japón", "Italia", "Canadá",
-    "Brasil", "Egipto", "Islandia", "Australia"
+    "Brasil", "Egipto", "Islandia", "Australia",
+    "Francia", "España", "México", "Alemania",
+    "India", "China", "Grecia", "Noruega",
+    "Perú", "Chile", "Uruguay", "Corea del Sur",
+    "Sudáfrica", "Inglaterra", "Suiza", "Tailandia"
   ],
   "Sitios importantes/históricos": [
     "Machu Picchu", "Coliseo Romano", "Muralla China", "Torre Eiffel",
-    "Pirámides de Egipto", "Stonehenge", "Acrópolis", "Cabildo"
+    "Pirámides de Egipto", "Stonehenge", "Acrópolis", "Cabildo",
+    "Estatua de la Libertad", "Cataratas del Iguazú", "Glaciar Perito Moreno", "Cristo Redentor",
+    "Taj Mahal", "Obelisco", "Casa Rosada", "Chichén Itzá",
+    "Big Ben", "Monte Everest", "La Bombonera", "Catedral de Notre Dame",
+    "Torre de Pisa", "Teatro Colón", "Petra", "Sagrada Familia"
   ],
   "Cosas del hogar": [
     "Lavarropas", "Cocina", "Heladera", "Microondas",
-    "Tostadora", "Aspiradora", "Lámpara", "Licuadora"
+    "Tostadora", "Aspiradora", "Lámpara", "Licuadora",
+    "Pava eléctrica", "Televisor", "Ventilador", "Aire acondicionado",
+    "Sillón", "Espejo", "Almohada", "Sartén",
+    "Colador", "Escoba", "Plancha", "Secador de pelo",
+    "Control remoto", "Cafetera", "Termo", "Mate"
   ],
   "Comidas": [
     "Empanadas", "Milanesa a la napolitana", "Locro", "Pizza",
-    "Sushi", "Chocotorta", "Tacos", "Fideos con tuco"
+    "Sushi", "Chocotorta", "Tacos", "Fideos con tuco",
+    "Asado", "Choripán", "Dulce de leche", "Alfajor",
+    "Hamburguesa", "Papas fritas", "Helado", "Medialunas",
+    "Pastel de papa", "Ñoquis", "Ramen", "Paella",
+    "Panqueques", "Flan con dulce de leche", "Tiramisú", "Provoleta"
   ],
   "Profesiones": [
     "Bombero", "Astronauta", "Arquitecto", "Médico",
-    "Chef", "Piloto", "Fotógrafo", "Ingeniero"
+    "Chef", "Piloto", "Fotógrafo", "Ingeniero",
+    "Veterinario", "Maestro", "Detective", "Abogado",
+    "Carpintero", "Dentista", "Científico", "Periodista",
+    "Electricista", "Peluquero", "Actor", "Músico",
+    "Psicólogo", "Programador", "Panadero", "Arqueólogo"
   ],
   "Personajes": [
     "Spider-Man", "Batman", "Shrek", "Cenicienta",
-    "Homero Simpson", "Goku", "Pikachu", "Elsa"
+    "Homero Simpson", "Goku", "Pikachu", "Elsa",
+    "Harry Potter", "Darth Vader", "Mafalda", "Jack Sparrow",
+    "Wonder Woman", "Iron Man", "Sherlock Holmes", "Bob Esponja",
+    "Toy Story Woody", "Buzz Lightyear", "Scooby-Doo", "Barbie",
+    "Superman", "El Zorro", "Mario Bros", "Stitch"
   ]
 };
 
@@ -332,7 +380,6 @@ function configurarGestos() {
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
 
-    // Pequeña vista previa mientras deslizás
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
       elPalabra.style.transform = `translate(${dx * 0.25}px, ${dy * 0.25}px)`;
       elPalabra.style.opacity = "0.85";
@@ -353,33 +400,31 @@ function configurarGestos() {
     elPalabra.style.transform = "";
     elPalabra.style.opacity = "1";
 
-    // Si deslizó lo suficiente en algún eje, priorizamos ese swipe
     if (absY >= umbralSwipe && absY > absX) {
       if (dy < 0) {
-        resolverTurno(true);  // Swipe arriba = bien
+        resolverTurno(true);
       } else {
-        resolverTurno(false); // Swipe abajo = mal
+        resolverTurno(false);
       }
       return;
     }
 
     if (absX >= umbralSwipe && absX >= absY) {
       if (dx < 0) {
-        resolverTurno(true);  // Swipe izquierda = bien
+        resolverTurno(true);
       } else {
-        resolverTurno(false); // Swipe derecha = mal
+        resolverTurno(false);
       }
       return;
     }
 
-    // Si fue un toque corto sin deslizar: izquierda = bien, derecha = mal
     const duracionToque = performance.now() - touchInicioTiempo;
     if (duracionToque < 400 && absX < 25 && absY < 25) {
       const ancho = zonaGestos.clientWidth || window.innerWidth;
       if (t.clientX < ancho / 2) {
-        resolverTurno(true);  // Toque izquierda = bien
+        resolverTurno(true);
       } else {
-        resolverTurno(false); // Toque derecha = mal
+        resolverTurno(false);
       }
     }
   });
