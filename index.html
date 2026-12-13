@@ -6,46 +6,70 @@
   <title>¿Quién Soy?</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1e1e2e">
+  <meta name="theme-color" content="#141625">
 </head>
 <body>
 
+  <!-- Aviso si está en vertical -->
+  <div id="aviso-rotar" class="aviso-rotar">
+    <div class="aviso-card">
+      <div class="icono-rotar">↻</div>
+      <p>Poné el teléfono en <strong>horizontal</strong> para jugar cómodamente.</p>
+      <button type="button" id="btn-cerrar-aviso" class="btn-secundario">Entendido</button>
+    </div>
+  </div>
+
   <!-- Pantalla de configuración -->
   <div id="pantalla-inicio" class="pantalla activa">
-    <h1>¿QUIÉN SOY?</h1>
-    <p class="subtitulo">Elegí categorías y duración. Ponete el celu en la frente en horizontal.</p>
+    <header class="cabecera">
+      <h1>¿QUIÉN SOY?</h1>
+      <p class="subtitulo">Celular en la frente en horizontal · Arriba: correcto · Abajo: pasar</p>
+    </header>
 
-    <div class="seccion-config">
-      <div class="encabezado-seccion">
-        <span>Categorías</span>
-        <button type="button" id="btn-aleatorio" class="btn-chip-accion">Modo aleatorio</button>
+    <div class="panel-config">
+      <div class="bloque">
+        <div class="bloque-header">
+          <span class="bloque-titulo">Categorías</span>
+          <button type="button" id="btn-aleatorio" class="btn-aleatorio">Modo aleatorio</button>
+        </div>
+        <div id="contenedor-categorias" class="lista-chips"></div>
       </div>
-      <div id="contenedor-categorias" class="grid-categorias"></div>
+
+      <div class="bloque">
+        <div class="bloque-header">
+          <span class="bloque-titulo">Tiempo de ronda</span>
+        </div>
+        <div id="contenedor-tiempos" class="lista-tiempos"></div>
+      </div>
     </div>
 
-    <div class="seccion-config">
-      <div class="encabezado-seccion">
-        <span>Duración de la ronda</span>
-      </div>
-      <div id="contenedor-tiempos" class="fila-tiempos"></div>
-    </div>
-
-    <button type="button" id="btn-iniciar" class="btn-principal">¡EMPEZAR RONDA!</button>
+    <button type="button" id="btn-iniciar" class="btn-jugar">¡EMPEZAR RONDA!</button>
   </div>
 
   <!-- Pantalla de juego -->
-  <div id="pantalla-juego" class="pantalla">
-    <div id="timer">60s</div>
-    <div id="categoria-activa"></div>
-    <div id="palabra-actual">PREPARATE...</div>
-    <div id="puntos">Puntos: 0</div>
+  <div id="pantalla-juego" class="pantalla juego">
+    <div class="barra-superior">
+      <span id="categoria-activa" class="badge-categoria"></span>
+      <div id="timer" class="badge-timer">60s</div>
+    </div>
+
+    <main class="centro-juego">
+      <div id="palabra-actual" class="palabra">PREPARATE...</div>
+      <p id="pista-sensor" class="pista-sensor"></p>
+    </main>
+
+    <footer class="barra-inferior">
+      <button type="button" id="btn-pasar-manual" class="btn-mini rojo">Pasar ↓</button>
+      <div id="puntos" class="badge-puntos">Puntos: 0</div>
+      <button type="button" id="btn-acierto-manual" class="btn-mini verde">Correcto ↑</button>
+    </footer>
   </div>
 
   <!-- Pantalla final -->
   <div id="pantalla-fin" class="pantalla">
-    <h2>¡TIEMPO!</h2>
-    <p id="puntaje-final">Hiciste 0 puntos</p>
-    <button type="button" id="btn-reiniciar" class="btn-principal">VOLVER AL MENÚ</button>
+    <h2>¡TIEMPO CUMPLIDO!</h2>
+    <p id="puntaje-final" class="puntaje-grande">Hiciste 0 puntos</p>
+    <button type="button" id="btn-reiniciar" class="btn-jugar">VOLVER AL MENÚ</button>
   </div>
 
   <script src="app.js"></script>
