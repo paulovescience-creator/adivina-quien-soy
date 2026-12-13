@@ -78,9 +78,13 @@ let timerId = null;
 let jugando = false;
 let bloqueado = false;
 
-let gestoPendiente = null;
-let tiempoInicioGesto = 0;
+// Referencia neutral calibrada y suavizado de lectura
+let muestraActual = null; // { beta, gamma }
+let baseNeutra = null;    // { beta, gamma }
+let inclinacionSuave = 0;
 let esperandoNeutro = false;
+let gestoCandidato = null; // "arriba" | "abajo" | null
+let inicioCandidato = 0;
 
 let elCats, elTiempos, btnAleatorio, elPalabra, elCategoria, elTimer, elPuntos, elPistaSensor, pantallas;
 
@@ -174,18 +178,28 @@ async function solicitarPermisoGiroscopio() {
   }
 }
 
+function calibrarCentroActual() {
+  if (muestraActual) {
+    baseNeutra = { beta: muestraActual.beta, gamma: muestraActual.gamma };
+  } else {
+    baseNeutra = null;
+  }
+  inclinacionSuave = 0;
+  esperandoNeutro = false;
+  gestoCandidato = null;
+}
+
 function iniciarRonda() {
   mazo = armarMazo();
   puntos = 0;
   tiempoRestante = duracionElegida;
   jugando = true;
   bloqueado = false;
-  esperandoNeutro = false;
-  gestoPendiente = null;
+  calibrarCentroActual();
 
   elPuntos.textContent = `Puntos: ${puntos}`;
   elTimer.textContent = `${tiempoRestante}s`;
-  elPistaSensor.textContent = "Inclinar suave arriba/abajo o usar botones";
+  elPistaSensor.textContent = "Acomodá el celu en la frente y tocá para recalibrar si hace falta";
   document.body.className = "";
 
   irAPantalla("juego");
@@ -215,7 +229,7 @@ function resolverTurno(acerto) {
   if (!jugando || bloqueado) return;
   bloqueado = true;
   esperandoNeutro = true;
-  gestoPendiente = null;
+  gestoCandidato = null;
 
   if (acerto) {
     puntos++;
@@ -237,41 +251,63 @@ function resolverTurno(acerto) {
   }, 750);
 }
 
+/*
+  Calcula cuánto se inclinó el teléfono respecto a la posición neutral calibrada.
+  En modo horizontal, inclinar hacia arriba/abajo modifica principalmente gamma o beta
+  según el giro de pantalla; tomamos el desplazamiento angular más pronunciado y lo suavizamos.
+*/
 window.addEventListener("deviceorientation", (event) => {
-  if (!jugando || bloqueado || event.gamma === null) return;
+  if (event.beta === null || event.gamma === null) return;
+  muestraActual = { beta: event.beta, gamma: event.gamma };
 
-  const gamma = event.gamma;
-  const absGamma = Math.abs(gamma);
+  if (!jugando || bloqueado) return;
 
-  if (absGamma > 62) {
+  if (!baseNeutra) {
+    baseNeutra = { beta: event.beta, gamma: event.gamma };
+    return;
+  }
+
+  const diffGamma = event.gamma - baseNeutra.gamma;
+  const diffBeta = event.beta - baseNeutra.beta;
+
+  // Elegimos el eje con mayor variación respecto al centro neutral
+  const rawDelta = Math.abs(diffGamma) >= Math.abs(diffBeta) ? diffGamma : diffBeta;
+
+  // Filtro exponencial suave para evitar lecturas erráticas
+  inclinacionSuave = inclinacionSuave * 0.72 + rawDelta * 0.28;
+
+  // Volvió cerca de la posición neutral: liberamos para el próximo gesto
+  if (Math.abs(inclinacionSuave) < 14) {
     esperandoNeutro = false;
-    gestoPendiente = null;
+    gestoCandidato = null;
     return;
   }
 
   if (esperandoNeutro) return;
 
-  let direccionActual = null;
-  if (gamma < -28 && gamma > -60) {
-    direccionActual = "arriba";
-  } else if (gamma > 28 && gamma < 60) {
-    direccionActual = "abajo";
+  // Umbral moderado (>= 26°) para que no dispare por un roce mínimo
+  let candidato = null;
+  if (inclinacionSuave <= -26) {
+    candidato = "arriba";
+  } else if (inclinacionSuave >= 26) {
+    candidato = "abajo";
   }
 
-  if (!direccionActual) {
-    gestoPendiente = null;
+  if (!candidato) {
+    gestoCandidato = null;
     return;
   }
 
   const ahora = performance.now();
-  if (gestoPendiente !== direccionActual) {
-    gestoPendiente = direccionActual;
-    tiempoInicioGesto = ahora;
+  if (gestoCandidato !== candidato) {
+    gestoCandidato = candidato;
+    inicioCandidato = ahora;
     return;
   }
 
-  if (ahora - tiempoInicioGesto >= 180) {
-    resolverTurno(direccionActual === "arriba");
+  // Confirmar solo si mantuvo el movimiento al menos 220ms
+  if (ahora - inicioCandidato >= 220) {
+    resolverTurno(candidato === "arriba");
   }
 });
 
@@ -298,6 +334,19 @@ function inicializarApp() {
     juego: document.getElementById("pantalla-juego"),
     fin: document.getElementById("pantalla-fin")
   };
+
+  // Tocar el cartel de pista durante la ronda recalibra el centro por si acomodaste el celu
+  elPistaSensor.addEventListener("click", () => {
+    if (jugando) {
+      calibrarCentroActual();
+      elPistaSensor.textContent = "¡Posición recalibrada!";
+      setTimeout(() => {
+        if (jugando) {
+          elPistaSensor.textContent = "Inclinar arriba/abajo o usar botones";
+        }
+      }, 900);
+    }
+  });
 
   btnAleatorio.addEventListener("click", () => {
     modoAleatorio = !modoAleatorio;
