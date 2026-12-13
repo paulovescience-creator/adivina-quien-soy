@@ -1,14 +1,19 @@
 :root {
-  --bg: #121524;
-  --card: #1b2036;
-  --card-2: #252c49;
-  --texto: #f5f7ff;
-  --suave: #9aa3c7;
-  --acento: #6c8cff;
-  --acento-texto: #0d1021;
-  --dorado: #ffd166;
-  --verde: #22c55e;
-  --rojo: #ef4444;
+  --bg: #f6f4ff;
+  --card: #ffffff;
+  --card-2: #eeeaff;
+  --texto: #1e1b3a;
+  --suave: #66618a;
+  --acento: #635bff;
+  --acento-hover: #5249f5;
+  --acento-texto: #ffffff;
+  --dorado: #ff9f1c;
+  --dorado-suave: #fff3d6;
+  --verde: #16a34a;
+  --rojo: #e11d48;
+  --sombra: 0 8px 24px rgba(99, 91, 255, 0.08);
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 *,
@@ -26,24 +31,26 @@ body {
   min-height: 100dvh;
   background-color: var(--bg);
   color: var(--texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   user-select: none;
   overflow-x: hidden;
-  transition: background-color 0.16s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 body.estado-correcto {
   background-color: var(--verde);
+  color: #ffffff;
 }
 
 body.estado-pasar {
   background-color: var(--rojo);
+  color: #ffffff;
 }
 
 button {
   appearance: none;
   -webkit-appearance: none;
-  font-family: inherit;
+  font-family: var(--font-display);
   border: none;
   cursor: pointer;
 }
@@ -52,7 +59,7 @@ button {
   display: none;
   width: 100%;
   min-height: 100dvh;
-  padding: 12px 20px;
+  padding: 14px 20px;
 }
 
 .pantalla.activa {
@@ -68,13 +75,16 @@ button {
 }
 
 .inicio-top h1 {
-  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-  font-weight: 900;
-  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--acento);
+  letter-spacing: 0.5px;
 }
 
 .subtitulo {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--suave);
   margin-top: 2px;
 }
@@ -97,9 +107,10 @@ button {
 
 .tarjeta {
   background-color: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  padding: 10px 14px;
+  border: 1.5px solid rgba(99, 91, 255, 0.12);
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: var(--sombra);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -109,47 +120,55 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--texto);
 }
 
 .btn-aleatorio {
-  background-color: transparent;
-  color: var(--dorado);
-  border: 1.5px solid var(--dorado);
+  background-color: var(--dorado-suave);
+  color: #b45309;
+  border: 1.5px solid #fbbf24;
   border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 0.75rem;
-  font-weight: 800;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
 }
 
 .btn-aleatorio.activo {
   background-color: var(--dorado);
-  color: #121524;
+  border-color: var(--dorado);
+  color: #ffffff;
 }
 
 .chips-wrap {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  max-height: 118px;
+  max-height: 120px;
   overflow-y: auto;
 }
 
 .chip {
   background-color: var(--card-2);
   color: var(--texto);
-  border-radius: 10px;
-  padding: 5px 10px;
-  font-size: 0.76rem;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.2;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.chip:active {
+  transform: scale(0.96);
 }
 
 .chip.activa {
   background-color: var(--acento);
   color: var(--acento-texto);
-  font-weight: 700;
 }
 
 .tiempos-wrap {
@@ -162,15 +181,20 @@ button {
 .btn-tiempo {
   background-color: var(--card-2);
   color: var(--texto);
-  border-radius: 10px;
-  padding: 6px 11px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-tiempo:active {
+  transform: scale(0.96);
 }
 
 .btn-tiempo.activo {
-  background-color: var(--verde);
-  color: #0b1910;
+  background-color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .inicio-bottom {
@@ -180,18 +204,19 @@ button {
 }
 
 .btn-jugar {
-  background: linear-gradient(135deg, #7c9aff, #5b7cfa);
-  color: #0d1021;
-  border-radius: 14px;
-  padding: 11px 28px;
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  box-shadow: 0 6px 20px rgba(108, 140, 255, 0.3);
+  background: linear-gradient(135deg, #635bff, #8b5cf6);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 12px 32px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 22px rgba(99, 91, 255, 0.28);
+  transition: transform 0.12s ease;
 }
 
 .btn-jugar:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 /* Pantalla juego */
@@ -218,13 +243,14 @@ button {
 }
 
 .btn-control {
-  background-color: rgba(0, 0, 0, 0.35);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  padding: 5px 12px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  background-color: var(--card);
+  color: var(--texto);
+  border: 1.5px solid rgba(99, 91, 255, 0.15);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(30, 27, 58, 0.06);
 }
 
 .btn-control:active {
@@ -232,23 +258,27 @@ button {
 }
 
 .pill-cat {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  padding: 5px 12px;
+  background-color: var(--card-2);
+  color: var(--acento);
+  padding: 6px 14px;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.6px;
 }
 
 .pill-timer {
-  background-color: rgba(0, 0, 0, 0.35);
-  color: #ffffff;
-  padding: 5px 12px;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: 800;
+  background-color: var(--card);
+  color: var(--texto);
+  border: 1.5px solid rgba(99, 91, 255, 0.15);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(30, 27, 58, 0.06);
 }
 
 .zona-central {
@@ -263,19 +293,33 @@ button {
 }
 
 .palabra-gigante {
-  font-size: clamp(2rem, 6.5vw, 4.2rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 4.6rem);
+  font-weight: 700;
   text-transform: uppercase;
   text-align: center;
-  line-height: 1.1;
-  color: #ffffff;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
+  line-height: 1.08;
+  color: var(--texto);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
+body.estado-correcto .palabra-gigante,
+body.estado-pasar .palabra-gigante,
+body.estado-correcto .pista-chica,
+body.estado-pasar .pista-chica {
+  color: #ffffff;
+}
+
+body.estado-correcto .pill-cat,
+body.estado-pasar .pill-cat {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
 .pista-chica {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--suave);
   margin-top: 10px;
 }
 
@@ -283,8 +327,8 @@ button {
   display: none;
   position: absolute;
   inset: 0;
-  background-color: rgba(18, 21, 36, 0.92);
-  border-radius: 16px;
+  background-color: rgba(246, 244, 255, 0.95);
+  border-radius: 20px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -297,9 +341,10 @@ button {
 }
 
 .texto-pausa {
-  font-size: 1.6rem;
-  font-weight: 900;
-  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--texto);
 }
 
 .hud-bottom {
@@ -311,12 +356,15 @@ button {
 }
 
 .pill-puntos {
-  background-color: rgba(0, 0, 0, 0.28);
-  color: #ffffff;
-  padding: 5px 16px;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 800;
+  background-color: var(--card);
+  color: var(--texto);
+  border: 1.5px solid rgba(99, 91, 255, 0.15);
+  padding: 6px 18px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(30, 27, 58, 0.06);
 }
 
 /* Pantalla final */
@@ -332,14 +380,17 @@ button {
 }
 
 .pantalla.fin h2 {
-  font-size: 1.8rem;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--acento);
 }
 
 .resultado-puntos {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--dorado);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #d97706;
   margin-top: 4px;
 }
 
@@ -363,7 +414,7 @@ button {
   justify-content: space-between;
   align-items: center;
   background-color: var(--card-2);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   font-size: 0.9rem;
   gap: 10px;
@@ -385,11 +436,12 @@ button {
 
 .item-palabra {
   font-weight: 700;
+  color: var(--texto);
 }
 
 .icono-estado {
   font-weight: 900;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 .icono-estado.bien {
