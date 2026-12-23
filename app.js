@@ -1,98 +1,91 @@
 const BANCO_CATEGORIAS = {
   "Películas": [
-   "Titanic", "Avatar", "Barbie", "Shrek", "Frozen",
+    "Titanic", "Avatar", "Barbie", "Shrek", "Frozen",
     "Coco", "Ratatouille", "Toy Story", "El Rey León", "Buscando a Nemo",
     "Harry Potter", "Jurassic Park", "El diario de la princesa", "Intensamente", "Up",
     "Cars", "Rápidos y Furiosos", "Spider-Man", "Batman", "Mi pobre angelito",
     "Los juegos del hambre", "Crepúsculo", "El señor de los anillos", "Volver al futuro", "Piratas del Caribe",
     "Charlie y la fábrica de chocolate", "La La Land", "Mamma Mia!", "El conjuro", "Coraline",
-    "Enredados", "Moana", "El diablo viste a la moda", "Forrest Gump",
-    "El Sexto Sentido", "Armageddon", "Matrix", "Star Wars", "El Padrino",
-    "Relatos Salvajes", "El Secreto de sus Ojos", "Nueve Reinas", "Gladiador", "Interstellar",
-    "Pulp Fiction", "El Club de la Pelea", "Los Increíbles", "La Era de Hielo",
-    "Madagascar", "Kung Fu Panda", "WALL-E", "Parasite", "El Origen",
-    "Cazafantasmas", "Indiana Jones", "Rocky", "Terminator", "Alien",
-    "E.T.", "Duro de Matar", "Esperando la Carroza"
+    "Enredados", "Moana", "El diablo viste a la moda", "Forrest Gump", "El Sexto Sentido",
+    "Armageddon", "Matrix", "Star Wars", "El Padrino", "Relatos Salvajes",
+    "El Secreto de sus Ojos", "Nueve Reinas", "Gladiador", "Interstellar", "Pulp Fiction",
+    "El Club de la Pelea", "Los Increíbles", "La Era de Hielo", "Madagascar", "Kung Fu Panda",
+    "WALL-E", "Parasite", "El Origen", "Cazafantasmas", "Indiana Jones",
+    "Rocky", "Terminator", "Alien", "E.T.", "Duro de Matar",
+    "Esperando la Carroza"
   ],
   "Series": [
-     "Friends", "Stranger Things", "Breaking Bad", "Game of Thrones", "The Walking Dead",
+    "Friends", "Stranger Things", "Breaking Bad", "Game of Thrones", "The Walking Dead",
     "Merlina", "Los Simpson", "Grey's Anatomy", "The Big Bang Theory", "La casa de papel",
-    "The Office", "Dark", "The Vampire Diaries",
-    "Gossip Girl", "Modern Family", "Black Mirror", "The Crown", "Peaky Blinders",
-    "Anne with an E", "Élite", "Rebelde", "Floricienta", "Casi Ángeles",
-    "Los hechiceros de Waverly Place", "Hannah Montana", "Violetta", "The Last of Us", "The Mandalorian",
-    "Doctor House", "Lupin", "One Piece", "El Juego del Calamar",
-    "Rick y Morty", "El Eternauta", "Los Simuladores", "Casados con Hijos", "How I Met Your Mother",
-    "Vikings", "El Chavo del 8", "Okupas"
+    "The Office", "Dark", "The Vampire Diaries", "Gossip Girl", "Modern Family",
+    "Black Mirror", "The Crown", "Peaky Blinders", "Anne with an E", "Élite",
+    "Rebelde", "Floricienta", "Casi Ángeles", "Los hechiceros de Waverly Place", "Hannah Montana",
+    "Violetta", "The Last of Us", "The Mandalorian", "Doctor House", "Lupin",
+    "One Piece", "El Juego del Calamar", "Rick y Morty", "El Eternauta", "Los Simuladores",
+    "Casados con Hijos", "How I Met Your Mother", "Vikings", "El Chavo del 8", "Okupas"
   ],
   "Actores y actrices": [
-    "Ricardo Darín", "Natalie Portman", "Tom Hanks",
-    "Margot Robbie", "Leonardo DiCaprio", "Meryl Streep", "Pedro Pascal",
-    "Guillermo Francella", "Brad Pitt", "Johnny Depp", "Zendaya",
-    "Will Smith", "Robert Downey Jr.", "Scarlett Johansson", "Jim Carrey",
-    "Adam Sandler", "Emma Stone", "Keanu Reeves", "Anne Hathaway",
-    "Denzel Washington", "Joaquin Phoenix", "Jennifer Aniston", "Natalia Oreiro",
-    "Brad Pitt", "Angelina Jolie", "Jennifer Aniston", "Tom Cruise",
-    "Johnny Depp", "Emma Watson", "Daniel Radcliffe", "Robert Downey Jr.", "Scarlett Johansson",
-    "Ryan Reynolds", "Ryan Gosling", "Margot Robbie", "Anne Hathaway", "Meryl Streep",
-    "Will Smith", "Julia Roberts", "Adam Sandler", "Jim Carrey", "Zendaya",
-    "Timothée Chalamet", "Chris Hemsworth", "Chris Evans", "Dwayne Johnson", "Natalie Portman",
-    "Jennifer Lawrence", "Hugh Jackman", "Guillermo Francella", "Diego Peretti", "Rodrigo de la Serna",
-    "Tom Hanks", "Keanu Reeves", "Denzel Washington", "Meryl Streep", "Robert De Niro", "Sandra Bullock",
+    "Ricardo Darín", "Natalie Portman", "Tom Hanks", "Margot Robbie", "Leonardo DiCaprio",
+    "Meryl Streep", "Pedro Pascal", "Guillermo Francella", "Brad Pitt", "Johnny Depp",
+    "Zendaya", "Will Smith", "Robert Downey Jr.", "Scarlett Johansson", "Jim Carrey",
+    "Adam Sandler", "Emma Stone", "Keanu Reeves", "Anne Hathaway", "Denzel Washington",
+    "Joaquin Phoenix", "Jennifer Aniston", "Natalia Oreiro", "Angelina Jolie", "Tom Cruise",
+    "Emma Watson", "Daniel Radcliffe", "Ryan Reynolds", "Ryan Gosling", "Julia Roberts",
+    "Timothée Chalamet", "Chris Hemsworth", "Chris Evans", "Dwayne Johnson", "Jennifer Lawrence",
+    "Hugh Jackman", "Diego Peretti", "Rodrigo de la Serna", "Robert De Niro", "Sandra Bullock",
     "Jason Momoa", "Adrián Suar", "Griselda Siciliani"
   ],
   "Música": [
     "Taylor Swift", "Shakira", "Michael Jackson", "Freddie Mercury", "Beyoncé",
     "Rihanna", "Lady Gaga", "Madonna", "Bruno Mars", "Ed Sheeran",
     "Dua Lipa", "Ariana Grande", "Justin Bieber", "Miley Cyrus", "Harry Styles",
-    "Bad Bunny", "Lali Espósito", "Charly García",
-    "Fito Páez", "Soda Stereo", "Los Redondos", "Tan Biónica", "Queen",
-    "The Beatles", "Coldplay", "ABBA", "Metallica", "Nirvana", "AC/DC"
-    "Gustavo Cerati", "Daft Punk", "Spinetta", "Divididos",
-    "Catupecu Machu", "Babasónicos", "Miranda!",
-    "Wos", "Trueno", "Nicki Nicole", "La Renga", "Sumo", "Virus",
-    "Los Abuelos de la Nada", "Arctic Monkeys", "Pink Floyd", "Billie Eilish"
+    "Bad Bunny", "Lali Espósito", "Charly García", "Fito Páez", "Soda Stereo",
+    "Los Redondos", "Tan Biónica", "Queen", "The Beatles", "Coldplay",
+    "ABBA", "Metallica", "Nirvana", "AC/DC", "Gustavo Cerati",
+    "Daft Punk", "Spinetta", "Divididos", "Catupecu Machu", "Babasónicos",
+    "Miranda!", "Wos", "Trueno", "Nicki Nicole", "La Renga",
+    "Sumo", "Virus", "Los Abuelos de la Nada", "Arctic Monkeys", "Pink Floyd",
+    "Billie Eilish"
   ],
   "Videojuegos": [
     "Minecraft", "Fortnite", "Roblox", "The Sims", "GTA",
-    "Mario Bros", "Pokémon", "Among Us", "Call of Duty", "FIFA", "Just Dance", "Mortal Kombat",
-    "Crash Bandicoot", "League of Legends", "Valorant", "Counter-Strike", "Resident Evil",
-    "The Last of Us", "God of War", "Zelda", "Animal Crossing", "Stardew Valley",
-    "Candy Crush", "Subway Surfers", "Plants vs. Zombies", "Pac-Man", "Tetris",
-    "Overwatch", "Red Dead Redemption", "Rocket League", "Cuphead", "Hollow Knight",
-    "Mario Kart", "Portal", "Clash Royale", "Street Fighter", "Sonic",
-    "Halo", "Gears of War", "Apex Legends", "Angry Birds", "Temple Run",
-    "Guitar Hero", "Assassin's Creed", "The Witcher", "Elden Ring", "Celeste",
-    "Terraria", "Donkey Kong", "Kirby", "Mega Man", "Crash Team Racing"
+    "Mario Bros", "Pokémon", "Among Us", "Call of Duty", "FIFA",
+    "Just Dance", "Mortal Kombat", "Crash Bandicoot", "League of Legends", "Valorant",
+    "Counter-Strike", "Resident Evil", "The Last of Us", "God of War", "Zelda",
+    "Animal Crossing", "Stardew Valley", "Candy Crush", "Subway Surfers", "Plants vs. Zombies",
+    "Pac-Man", "Tetris", "Overwatch", "Red Dead Redemption", "Rocket League",
+    "Cuphead", "Hollow Knight", "Mario Kart", "Portal", "Clash Royale",
+    "Street Fighter", "Sonic", "Halo", "Gears of War", "Apex Legends",
+    "Angry Birds", "Temple Run", "Guitar Hero", "Assassin's Creed", "The Witcher",
+    "Elden Ring", "Celeste", "Terraria", "Donkey Kong", "Kirby",
+    "Mega Man", "Crash Team Racing"
   ],
   "Marcas": [
     "Nike", "Adidas", "Puma", "Reebok", "Apple",
     "Samsung", "Motorola", "Sony", "LG", "Coca-Cola",
     "Pepsi", "McDonald's", "Burger King", "Starbucks", "Netflix",
-    "Disney", "LEGO", "Barbie", "Mattel",
-    "Prada", "Chanel", "Shein", "Converse", "Vans", "New Balance", "Toyota",
-    "Ferrari", "Mercedes-Benz", "Colgate", "Spotify", "Google", "PlayStation", "Nintendo",
-    "Mercado Libre", "Quilmes", "Havanna", "IKEA", "Arcor",
-    "Bagley", "Terrabusi", "La Serenísima", "Sancor", "Tramontina",
-    "Brahma", "Fernet Branca", "Taragüí", "Rosamonte", "Faber-Castell",
-    "Bic", "Levi's", "HP", "Dell", "Canon",
-    "Whirlpool", "Nestlé",
+    "Disney", "LEGO", "Barbie", "Mattel", "Prada",
+    "Chanel", "Shein", "Converse", "Vans", "New Balance",
+    "Toyota", "Ferrari", "Mercedes-Benz", "Colgate", "Spotify",
+    "Google", "PlayStation", "Nintendo", "Mercado Libre", "Quilmes",
+    "Havanna", "IKEA", "Arcor", "Bagley", "Terrabusi",
+    "La Serenísima", "Sancor", "Tramontina", "Brahma", "Fernet Branca",
+    "Taragüí", "Rosamonte", "Faber-Castell", "Bic", "Levi's",
+    "HP", "Dell", "Canon", "Whirlpool", "Nestlé"
   ],
   "Animales": [
-    "Pingüino", "Delfín", "Camaleón",
-    "Perro", "Gato", "León", "Tigre", "Elefante",
-    "Jirafa", "Cebra", "Mono", "Gorila", "Oso",
-    "Panda", "Koala", "Canguro", "Pingüino", "Delfín",
-    "Ballena", "Tiburón", "Pulpo", "Medusa", "Cocodrilo",
-    "Tortuga", "Serpiente", "Águila", "Búho", "Flamenco",
-    "Loro", "Caballo", "Vaca", "Cerdo", "Oveja",
-    "Conejo", "Ardilla", "Murciélago", "Camaleón", "Erizo",
-    "Lechuza", "Carpincho", "Ornitorrinco", "Pavo real",
-    "Oso polar", "Hornero", "Yaguareté", "Cóndor", "Camello",
-    "Lobo", "Zorro", "Mapache", "Nutria", "Castor",
-    "Leopardo", "Guepardo", "Hiena", "Foca", "Morsa",
-    "Orca", "Caballito de mar", "Estrella de mar", "Halcón", "Tucán",
-    "Iguana"
+    "Pingüino", "Delfín", "Camaleón", "Perro", "Gato",
+    "León", "Tigre", "Elefante", "Jirafa", "Cebra",
+    "Mono", "Gorila", "Oso", "Panda", "Koala",
+    "Canguro", "Ballena", "Tiburón", "Pulpo", "Medusa",
+    "Cocodrilo", "Tortuga", "Serpiente", "Águila", "Búho",
+    "Flamenco", "Loro", "Caballo", "Vaca", "Cerdo",
+    "Oveja", "Conejo", "Ardilla", "Murciélago", "Erizo",
+    "Lechuza", "Carpincho", "Ornitorrinco", "Pavo real", "Oso polar",
+    "Hornero", "Yaguareté", "Cóndor", "Camello", "Lobo",
+    "Zorro", "Mapache", "Nutria", "Castor", "Leopardo",
+    "Guepardo", "Hiena", "Foca", "Morsa", "Orca",
+    "Caballito de mar", "Estrella de mar", "Halcón", "Tucán", "Iguana"
   ],
   "Deportes y deportistas": [
     "Fútbol", "Básquet", "Tenis", "Vóley", "Rugby",
@@ -106,23 +99,23 @@ const BANCO_CATEGORIAS = {
     "Ayrton Senna"
   ],
   "Países": [
-   "Argentina", "Brasil", "Uruguay", "Chile", "Paraguay",
+    "Argentina", "Brasil", "Uruguay", "Chile", "Paraguay",
     "Bolivia", "Perú", "Ecuador", "Colombia", "Venezuela",
     "México", "Estados Unidos", "Canadá", "España", "Francia",
     "Italia", "Alemania", "Portugal", "Inglaterra", "Irlanda",
     "Noruega", "Suecia", "Finlandia", "Rusia", "China",
     "Japón", "Corea del Sur", "India", "Australia", "Nueva Zelanda",
-    "Egipto", "Sudáfrica", "Grecia", "Turquía",
-    "Islandia", "Suiza"
+    "Egipto", "Sudáfrica", "Grecia", "Turquía", "Islandia",
+    "Suiza"
   ],
   "Sitios importantes/históricos": [
     "Torre Eiffel", "Coliseo Romano", "Gran Muralla China", "Machu Picchu", "Estatua de la Libertad",
     "Cristo Redentor", "Pirámides de Egipto", "Stonehenge", "Taj Mahal", "Acrópolis de Atenas",
     "Torre de Pisa", "Big Ben", "Palacio de Buckingham", "Museo del Louvre", "Notre Dame",
-    "Monte Everest", "Cataratas del Iguazú", "Glaciar Perito Moreno", "Casa Rosada",
-    "Cabildo de Buenos Aires", "Plaza de Mayo", "Teatro Colón",
-    "Cordillera de los Andes", "Isla de Pascua", "Chichén Itzá", "Kremlin", "Torre de Tokio",
-    "Ópera de Sídney", "Monte Rushmore", "Puente de Brooklyn", "Vaticano", "Petra", "Sagrada Familia"
+    "Monte Everest", "Cataratas del Iguazú", "Glaciar Perito Moreno", "Casa Rosada", "Cabildo de Buenos Aires",
+    "Plaza de Mayo", "Teatro Colón", "Cordillera de los Andes", "Isla de Pascua", "Chichén Itzá",
+    "Kremlin", "Torre de Tokio", "Ópera de Sídney", "Monte Rushmore", "Puente de Brooklyn",
+    "Vaticano", "Petra", "Sagrada Familia"
   ],
   "Cosas del hogar": [
     "Lavarropas", "Heladera", "Microondas", "Horno", "Cocina",
@@ -136,7 +129,7 @@ const BANCO_CATEGORIAS = {
     "Mate"
   ],
   "Comidas": [
-     "Pizza", "Hamburguesa", "Milanesa", "Empanadas", "Asado",
+    "Pizza", "Hamburguesa", "Milanesa", "Empanadas", "Asado",
     "Locro", "Choripán", "Ñoquis", "Ravioles", "Lasagna",
     "Sushi", "Tacos", "Burritos", "Paella", "Ensalada César",
     "Papas fritas", "Puré", "Panqueques", "Waffles", "Panqueque con dulce de leche",
@@ -144,9 +137,9 @@ const BANCO_CATEGORIAS = {
     "Medialunas", "Facturas", "Donas", "Tarta de manzana", "Cheesecake",
     "Ramen", "Falafel", "Guiso de lentejas", "Fideos con tuco", "Dulce de leche",
     "Pastel de papa", "Tiramisú", "Provoleta", "Arroz con leche", "Budín de pan",
-    "Pastafrola", "Torta frita", "Chipá", "Polenta",
-    "Canelones", "Sorrentinos", "Milanesa de pollo", "Bondiola",
-    "Chivito", "Ceviche", "Guacamole", "Croissant", "Helado"
+    "Pastafrola", "Torta frita", "Chipá", "Polenta", "Canelones",
+    "Sorrentinos", "Milanesa de pollo", "Bondiola", "Chivito", "Ceviche",
+    "Guacamole", "Croissant"
   ],
   "Profesiones": [
     "Médico", "Enfermero", "Profesor", "Maestro", "Abogado",
@@ -168,9 +161,10 @@ const BANCO_CATEGORIAS = {
     "Patricio Estrella", "Homero Simpson", "Bart Simpson", "Shrek", "Fiona",
     "Burro", "Harry Potter", "Hermione Granger", "Darth Vader", "Pikachu",
     "Goku", "Mafalda", "Jack Sparrow", "Sherlock Holmes", "Woody",
-    "Buzz Lightyear", "Barbie", "El Zorro", "Mario Bros",
-    "Stitch", "Bugs Bunny", "Pato Lucas", "Tom", "Jerry",
-    "Pluto", "Garfield", "Snoopy", "Charlie Brown", "Tortugas Ninja", "Power Rangers", "Winnie Pooh"
+    "Buzz Lightyear", "Barbie", "El Zorro", "Mario Bros", "Stitch",
+    "Bugs Bunny", "Pato Lucas", "Tom", "Jerry", "Pluto",
+    "Garfield", "Snoopy", "Charlie Brown", "Tortugas Ninja", "Power Rangers",
+    "Winnie Pooh"
   ]
 };
 
