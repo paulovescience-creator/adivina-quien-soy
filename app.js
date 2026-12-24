@@ -45,7 +45,6 @@ const BANCO_CATEGORIAS = {
     "Casados con Hijos", "How I Met Your Mother", "Vikings", "El Chavo del 8", "Okupas"
   ],
   "Actores y actrices": [
-   "Actores y actrices": [
     "Ricardo Darín", "Natalie Portman", "Tom Hanks", "Margot Robbie", "Leonardo DiCaprio",
     "Meryl Streep", "Pedro Pascal", "Guillermo Francella", "Brad Pitt", "Johnny Depp",
     "Zendaya", "Will Smith", "Robert Downey Jr.", "Scarlett Johansson", "Jim Carrey",
