@@ -12,7 +12,27 @@ const BANCO_CATEGORIAS = {
     "El Club de la Pelea", "Los Increíbles", "La Era de Hielo", "Madagascar", "Kung Fu Panda",
     "WALL-E", "Parasite", "El Origen", "Cazafantasmas", "Indiana Jones",
     "Rocky", "Terminator", "Alien", "E.T.", "Duro de Matar",
-    "Esperando la Carroza"
+    "Esperando la Carroza", "It", "Scream", "Scary Movie", "La Monja", "Annabelle",
+    "El Exorcista", "Un lugar en silencio", "Pretty Woman", "10 cosas que odio de ti",
+    "Notting Hill", "Orgullo y prejuicio", "Bajo la misma estrella", "Yo antes de ti",
+    "27 bodas", "Legalmente rubia", "Si tuviera 30", "La propuesta", "El descanso",
+    "500 días con ella", "Eterno resplandor de una mente sin recuerdos",
+    "Buscando a Dory", "Monsters Inc.", "Monsters University", "Bichos", "Valiente",
+    "Soul", "Mi vecino Totoro","Cómo entrenar a tu dragón", "Megamente",
+    "Mi villano favorito", "Los Croods", "El Gato con Botas",
+    "Lluvia de hamburguesas", "Hotel Transylvania", "Sing", "La vida secreta de tus mascotas",
+    "Oppenheimer", "Joker", "El lobo de Wall Street", "Black Swan", "Una mente brillante",
+    "El pianista", "La lista de Schindler", "La vida es bella", "El Niño del Pijama a Rayas"
+    "La soceiedad de los poetas muertos", "Mujer Bonita", "El show de Truman",
+    "¿Y dónde están las rubias?", "Una esposa de mentira", "Son como niños", "Zoolander", "Ted",
+    "¿Qué pasó ayer?", "Un viernes de locos", "Juego de gemelas", "Matilda", "La máscara",
+    "Misión Imposible", "Top Gun", "Avengers", "Iron Man",  "Black Panther", "Doctor Strange",
+    "Deadpool", "Guardianes de la Galaxia", "Thor", "Capitán América", "Wonder Woman", "Aquaman",
+    "Batman", "Spider-Man", "Venom", "Transformers", "King Kong", "Godzilla",
+    "Dune", "El planeta de los simios", "Yo, robot", "Jurassic World", "Kill Bill", 
+    "La odisea de los giles", "Metegol", "El robo del siglo", "Tiempo de valientes",
+    "Argentina, 1985", "Relatos salvajes", "Mamá se fue de viaje", "Corazón de León",
+    "John Wick", "Inseparables", "Gigantes de Acero", "Sr. y Sra. Smith", "Ad Astra"
   ],
   "Series": [
     "Friends", "Stranger Things", "Breaking Bad", "Game of Thrones", "The Walking Dead",
@@ -25,6 +45,7 @@ const BANCO_CATEGORIAS = {
     "Casados con Hijos", "How I Met Your Mother", "Vikings", "El Chavo del 8", "Okupas"
   ],
   "Actores y actrices": [
+   "Actores y actrices": [
     "Ricardo Darín", "Natalie Portman", "Tom Hanks", "Margot Robbie", "Leonardo DiCaprio",
     "Meryl Streep", "Pedro Pascal", "Guillermo Francella", "Brad Pitt", "Johnny Depp",
     "Zendaya", "Will Smith", "Robert Downey Jr.", "Scarlett Johansson", "Jim Carrey",
@@ -33,7 +54,20 @@ const BANCO_CATEGORIAS = {
     "Emma Watson", "Daniel Radcliffe", "Ryan Reynolds", "Ryan Gosling", "Julia Roberts",
     "Timothée Chalamet", "Chris Hemsworth", "Chris Evans", "Dwayne Johnson", "Jennifer Lawrence",
     "Hugh Jackman", "Diego Peretti", "Rodrigo de la Serna", "Robert De Niro", "Sandra Bullock",
-    "Jason Momoa", "Adrián Suar", "Griselda Siciliani"
+    "Jason Momoa", "Adrián Suar", "Griselda Siciliani", "Bruce Willis", "Mel Gibson",
+    "Al Pacino", "Morgan Freeman", "Harrison Ford", "Sylvester Stallone", "Arnold Schwarzenegger",
+    "Nicolas Cage", "Hugh Grant", "Jake Gyllenhaal", "Matt Damon", "Ben Affleck",
+    "Andrew Garfield", "Tobey Maguire", "Tom Holland", "Mark Ruffalo", "Chris Pratt", 
+    "Antonio Banderas", "Eugenio Derbez", "Leonardo Sbaraglia",
+    "Esteban Lamothe", "Nicolás Vázquez", "Benjamín Vicuña",
+    "Cate Blanchett", "Nicole Kidman", "Charlize Theron", "Cameron Diaz",
+    "Kate Winslet", "Helena Bonham Carter", "Emily Blunt", "Florence Pugh", "Anya Taylor-Joy",
+    "Dakota Johnson", "Amanda Seyfried", "Whoopi Goldberg", "Jamie Lee Curtis", "Gal Gadot",
+    "Érica Rivas", "Dolores Fonzi", "Carla Peterson", "Julieta Díaz", "Luisana Lopilato",
+    "Lali Espósito", "Soledad Villamil", "Nancy Dupláa", "Moria Casán",
+    "Luis Brandoni", "Oscar Martínez", "Luciano Castro", "Peter Lanzani", "Chino Darín",
+    "Steve Carell", "Kevin Hart", "Jack Black", "Ben Stiller", "Eddie Murphy", "Danny DeVito",
+    "Paul Mescal", "Austin Butler", "Jacob Elordi"
   ],
   "Música": [
     "Taylor Swift", "Shakira", "Michael Jackson", "Freddie Mercury", "Beyoncé",
@@ -142,14 +176,18 @@ const BANCO_CATEGORIAS = {
     "Pizza", "Hamburguesa", "Milanesa", "Empanadas", "Asado",
     "Locro", "Choripán", "Ñoquis", "Ravioles", "Lasagna",
     "Sushi", "Tacos", "Burritos", "Paella", "Ensalada César",
-    "Papas fritas", "Puré", "Panqueques", "Waffles", "Panqueque con dulce de leche",
+    "Papas fritas", "Puré", "Panqueques", "Waffles",
     "Helado", "Flan", "Brownie", "Chocotorta", "Alfajor",
     "Medialunas", "Facturas", "Donas", "Tarta de manzana", "Cheesecake",
-    "Ramen", "Falafel", "Guiso de lentejas", "Fideos con tuco", "Dulce de leche",
+    "Ramen", "Falafel", "Guiso de lentejas", "Fideos con Salsa", "Dulce de leche",
     "Pastel de papa", "Tiramisú", "Provoleta", "Arroz con leche", "Budín de pan",
     "Pastafrola", "Torta frita", "Chipá", "Polenta", "Canelones",
     "Sorrentinos", "Milanesa de pollo", "Bondiola", "Chivito", "Ceviche",
-    "Guacamole", "Croissant"
+    "Guacamole", "Croissant", "Fondue",  "Yogur", "Smoothie", "Pochoclos",
+    "Risotto", "Bruschetta", "Focaccia", "Hot dog/Pancho", "Nuggets", "Aros de cebolla",
+    "Wrap", "Nachos", "Fajitas", "Arepa", "Hummus", "Kebab", "Tortilla de papas",
+    "Macarons", "Crème brûlée", "Churros", "Mousse de chocolate", "Magdalenas", "Pretzel",
+    "Crepe", "Fondue de chocolate", "Gelatina", "Tostado", "Granola"
   ],
   "Profesiones": [
     "Médico", "Enfermero", "Profesor", "Maestro", "Abogado",
@@ -160,22 +198,52 @@ const BANCO_CATEGORIAS = {
     "Químico", "Programador", "Diseñador gráfico", "Diseñador de moda", "Electricista",
     "Mecánico", "Carpintero", "Albañil", "Periodista deportivo", "Director de cine",
     "Chef", "Detective", "Dentista", "Científico", "Peluquero",
-    "Paleontólogo"
+    "Paleontólogo", "Geólogo", "Historiador", "Filósofo", "Matemático",
+    "Físico", "Bioquímico", "Genetista", "Neurólogo", "Cirujano",
+    "Farmacéutico", "Nutricionista", "Psiquiatra", "Odontólogo",
+    "Juez", "Fiscal", "Contador", "Economista", "Banquero",
+    "Empresario", "Vendedor", "Cajero", "Recepcionista", "Secretario",
+    "Traductor", "Bibliotecario", "Político", "Embajador", "Marinero",
+    "Azafata", "Taxista", "Colectivero", "Repartidor",
+    "Plomero", "Gasista", "Cerrajero", "Vidriero",
+    "Pintor", "Jardinero", "Agricultor", "Ganadero", "Apicultor", "Pescador", "Guardaparque",
+    "Entrenador", "Árbitro", "Deportista", "Director técnico", "Instructor de yoga", "Salvavidas",
+    "Modelo", "Maquillador", "Barbero", "Joyero", "Diseñador de interiores",
+    "Escritor", "Guionista", "Editor", "Coreógrafo", "Locutor",
+    "Meteorólogo", "Oceanógrafo", "Ecólogo", "Forense",
+    "Catador de vinos", "Guía turístico", "Agente de viajes", "Organizador de eventos",
+    "Masajista", "Tatuador"
   ],
-  "Personajes": [
+"Personajes": [
     "Spider-Man", "Batman", "Superman", "Wonder Woman", "Iron Man",
     "Hulk", "Thor", "Capitán América", "Black Widow", "Elsa",
     "Anna", "Cenicienta", "Blancanieves", "Ariel", "Rapunzel",
     "Bella", "Moana", "Mérida", "Mulán", "Tiana",
-    "Mickey Mouse", "Minnie Mouse", "Donald Duck", "Goofy", "Bob Esponja",
+    "Mickey Mouse", "Minnie Mouse", "Pato Donald", "Goofy", "Bob Esponja",
     "Patricio Estrella", "Homero Simpson", "Bart Simpson", "Shrek", "Fiona",
     "Burro", "Harry Potter", "Hermione Granger", "Darth Vader", "Pikachu",
     "Goku", "Mafalda", "Jack Sparrow", "Sherlock Holmes", "Woody",
     "Buzz Lightyear", "Barbie", "El Zorro", "Mario Bros", "Stitch",
     "Bugs Bunny", "Pato Lucas", "Tom", "Jerry", "Pluto",
     "Garfield", "Snoopy", "Charlie Brown", "Tortugas Ninja", "Power Rangers",
-    "Winnie Pooh"
-  ]
+    "Winnie Pooh", "Deadpool", "Wolverine", "Loki",
+    "Thanos", "Venom", "Joker", "Flash", "Aquaman", "Supergirl", "Superboy",
+    "Lex Luthor", "Groot", "Aladdin", "Pocahontas", "Aurora",
+    "Tinker Bell", "Vanellope", "Alicia", "Sombrerero Loco", "Reina de Corazones",
+    "Cruella de Vil", "Maléfica", "Timón", "Pumba", "Dory",
+    "Nemo", "Rayo McQueen", "Mate", "Remy", "WALL-E",
+    "Mike Wazowski", "Sullivan", "Boo",
+    "Russell (UP)", "Carl Fredricksen (UP)", "Flynn Rider", "Olaf", "Kristoff",
+    "Bombón", "Burbuja", "Bellota", "Phineas", "Ferb",
+    "Perry el Ornitorrinco", "Candace", "Cosmo", "Wanda", "Peppa Pig", "Blue",
+    "Dora la Exploradora", "Katniss Everdeen", "Peeta Mellark", "Ron Weasley", "Draco Malfoy",
+    "Lord Voldemort", "Dobby", "Hagrid", "Gandalf", "Frodo",
+    "Jack Skellington", "Sally", "Willy Wonka", "Gru", "Los Minions", "Marty McFly",
+    "Doc Brown", "Indiana Jones", "Rocky Balboa", "Forrest Gump", "Jake Peralta",
+    "Luigi", "Princesa Peach", "Sonic", "Pinocho", "Chandler", "Mónica Geller",
+    "Peter Pan", "Wendy", "Drácula", "Frankenstein", "El Principito",
+    "Matilda", "Mary Poppins", "Tarzán", "Robin Hood", "El Gato con Botas"
+]
 };
 
 const TIEMPOS = [30, 45, 60, 75, 90, 105, 120];
