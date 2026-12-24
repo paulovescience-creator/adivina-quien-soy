@@ -1,5 +1,13 @@
-const CACHE_NAME = 'quien-soy-v1';
-const ARCHIVOS = ['./', './index.html', './style.css', './app.js', './manifest.json'];
+const CACHE_NAME = 'quien-soy-v2';
+const ARCHIVOS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
