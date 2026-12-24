@@ -22,7 +22,7 @@ const BANCO_CATEGORIAS = {
     "Mi villano favorito", "Los Croods", "El Gato con Botas",
     "Lluvia de hamburguesas", "Hotel Transylvania", "Sing", "La vida secreta de tus mascotas",
     "Oppenheimer", "Joker", "El lobo de Wall Street", "Black Swan", "Una mente brillante",
-    "El pianista", "La lista de Schindler", "La vida es bella", "El Niño del Pijama a Rayas"
+    "El pianista", "La lista de Schindler", "La vida es bella", "El Niño del Pijama a Rayas",
     "La soceiedad de los poetas muertos", "Mujer Bonita", "El show de Truman",
     "¿Y dónde están las rubias?", "Una esposa de mentira", "Son como niños", "Zoolander", "Ted",
     "¿Qué pasó ayer?", "Un viernes de locos", "Juego de gemelas", "Matilda", "La máscara",
