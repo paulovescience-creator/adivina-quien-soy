@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quien-soy-v2';
+const CACHE_NAME = 'quien-soy-v3';
 const ARCHIVOS = [
   './',
   './index.html',
